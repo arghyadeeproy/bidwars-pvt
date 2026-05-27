@@ -1,0 +1,19 @@
+.tl-page { min-height:100vh; display:flex; align-items:center; justify-content:center; background:#070710; position:relative; overflow:hidden; }
+.tl-hex-bg { position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23FFD700' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events:none; }
+.tl-card { position:relative; z-index:1; background:rgba(15,15,30,0.95); border:1px solid rgba(255,215,0,0.2); border-radius:20px; padding:2.5rem; width:100%; max-width:400px; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+.tl-logo { text-align:center; margin-bottom:2rem; }
+.tl-icon { font-size:2.5rem; display:block; margin-bottom:0.4rem; }
+.tl-title { font-size:1.8rem; font-weight:900; letter-spacing:0.15em; background:linear-gradient(135deg,#FFD700,#FFA500); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin:0; }
+.tl-room { color:rgba(255,255,255,0.5); font-size:0.85rem; margin:0.3rem 0 0; }
+.tl-form { display:flex; flex-direction:column; gap:1rem; }
+.tl-field { display:flex; flex-direction:column; gap:0.35rem; }
+.tl-label { font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:0.1em; }
+.tl-input { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:0.7rem 1rem; color:#fff; font-size:0.9rem; outline:none; transition:border-color 0.2s; }
+.tl-input:focus { border-color:#FFD700; }
+.tl-input::placeholder { color:rgba(255,255,255,0.2); }
+.tl-error { background:rgba(255,77,77,0.1); border:1px solid rgba(255,77,77,0.3); border-radius:8px; color:#ff6b6b; padding:0.6rem 1rem; font-size:0.82rem; }
+.tl-btn { background:linear-gradient(135deg,#b8860b,#FFD700); color:#000; border:none; border-radius:12px; padding:0.8rem; font-size:0.95rem; font-weight:800; cursor:pointer; transition:all 0.2s; margin-top:0.4rem; }
+.tl-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,215,0,0.3); }
+.tl-btn:disabled { opacity:0.6; cursor:not-allowed; }
+.tl-back { display:block; text-align:center; margin-top:1.5rem; color:rgba(255,255,255,0.3); font-size:0.82rem; text-decoration:none; }
+.tl-back:hover { color:#FFD700; }

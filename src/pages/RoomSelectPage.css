@@ -1,0 +1,20 @@
+.rs-page { min-height:100vh; display:flex; align-items:center; justify-content:center; background:#070710; position:relative; overflow:hidden; }
+.rs-hex-bg { position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23FFD700' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events:none; }
+.rs-content { position:relative; z-index:1; width:100%; max-width:500px; padding:2rem; }
+.rs-header { text-align:center; margin-bottom:2.5rem; }
+.rs-badge { display:inline-block; background:rgba(255,215,0,0.12); color:#FFD700; border:1px solid rgba(255,215,0,0.25); border-radius:20px; padding:0.3rem 1rem; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; margin-bottom:1rem; }
+.rs-title { font-size:3rem; font-weight:900; letter-spacing:0.1em; color:#fff; margin:0; }
+.rs-accent { background:linear-gradient(135deg,#FFD700,#FFA500); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.rs-sub { color:rgba(255,255,255,0.4); font-size:0.9rem; margin:0.5rem 0 0; }
+.rs-loading,.rs-empty { text-align:center; color:rgba(255,255,255,0.4); padding:2rem; }
+.rs-rooms { display:flex; flex-direction:column; gap:0.75rem; }
+.rs-room-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,215,0,0.15); border-radius:14px; padding:1.2rem 1.4rem; display:flex; align-items:center; gap:1rem; transition:all 0.2s; }
+.rs-room-card:hover { border-color:rgba(255,215,0,0.4); background:rgba(255,215,0,0.05); transform:translateY(-1px); }
+.rs-room-icon { font-size:2rem; }
+.rs-room-info { flex:1; }
+.rs-room-name { font-weight:700; font-size:1rem; color:#fff; }
+.rs-room-meta { color:rgba(255,255,255,0.4); font-size:0.78rem; margin-top:0.2rem; }
+.rs-join-btn { background:linear-gradient(135deg,#b8860b,#FFD700); color:#000; border:none; border-radius:10px; padding:0.6rem 1.2rem; font-weight:800; font-size:0.88rem; cursor:pointer; transition:all 0.2s; white-space:nowrap; }
+.rs-join-btn:hover { transform:scale(1.05); box-shadow:0 4px 16px rgba(255,215,0,0.3); }
+.rs-admin-link { display:block; text-align:center; margin-top:2rem; color:rgba(255,255,255,0.25); font-size:0.8rem; text-decoration:none; }
+.rs-admin-link:hover { color:#FFD700; }

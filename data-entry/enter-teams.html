@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bid Wars — Team Entry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #FFD700;
+      --gold-dark: #B8860B;
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --card: #181824;
+      --border: #2a2a3a;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --radius: 10px;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,215,0,0.07) 0%, transparent 70%);
+      top: -150px; right: -150px;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+      pointer-events: none;
+    }
+
+    .page-header { text-align: center; margin-bottom: 2.5rem; }
+    .page-badge {
+      display: inline-block;
+      border: 1px solid var(--gold-dark);
+      color: var(--gold);
+      padding: 0.25rem 0.9rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      border-radius: 4px;
+      margin-bottom: 0.8rem;
+      background: rgba(255,215,0,0.05);
+      text-transform: uppercase;
+    }
+    .page-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+    .page-title span { color: var(--gold); }
+    .page-subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .config-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    @media (max-width: 600px) { .form-grid, .form-grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    label {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    input, select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      -webkit-appearance: none;
+    }
+    input[type="color"] {
+      padding: 0.35rem 0.5rem;
+      height: 44px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(255,215,0,0.1);
+    }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #000;
+      box-shadow: 0 0 18px rgba(255,215,0,0.3);
+    }
+    .btn-gold:hover:not(:disabled) {
+      box-shadow: 0 0 32px rgba(255,215,0,0.55);
+      transform: translateY(-1px);
+    }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--gold-dark); background: rgba(255,215,0,0.05); }
+    .btn-danger { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: var(--red); }
+    .btn-danger:hover { background: rgba(239,68,68,0.25); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .action-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+
+    #status-msg {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    #status-msg.success { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: var(--green); display: block; }
+    #status-msg.error   { background: rgba(239,68,68,0.12);  border: 1px solid rgba(239,68,68,0.35);  color: var(--red);   display: block; }
+
+    /* Room selector */
+    .room-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .room-row .field { flex: 1; min-width: 140px; }
+
+    /* Team cards */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .team-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      position: relative;
+      animation: fadeSlide 0.25s ease;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .team-card:hover { border-color: rgba(255,215,0,0.3); transform: translateY(-2px); }
+    @keyframes fadeSlide { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+
+    .team-swatch {
+      width: 100%; height: 5px;
+      border-radius: 3px;
+      margin-bottom: 0.75rem;
+    }
+    .team-card-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+    .team-card-short {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 0.15rem;
+    }
+    .team-card-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .team-card-del {
+      position: absolute;
+      top: 0.75rem; right: 0.75rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 1rem;
+      padding: 0.25rem;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .team-card-del:hover { color: var(--red); background: rgba(239,68,68,0.1); }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      grid-column: 1/-1;
+    }
+    .empty-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+    .spinner {
+      display: none;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading .spinner { display: inline-block; }
+
+    .purse-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="page-header">
+      <div class="page-badge">Bid Wars · Data Entry</div>
+      <h1 class="page-title">TEAM <span>MANAGER</span></h1>
+      <p class="page-subtitle">Create and manage teams for a Bid Wars room</p>
+    </div>
+
+    <!-- Firebase Config -->
+    <div class="config-card">
+      <div class="section-label">🔑 Firebase Config</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>API Key</label>
+          <input id="cfg-apiKey" type="text" value="AIzaSyAUpGkfRzDKHLGBgWHcIUQrBBayFCvchDc" />
+        </div>
+        <div class="field">
+          <label>Project ID</label>
+          <input id="cfg-projectId" type="text" value="bid-wars-3b567" />
+        </div>
+        <div class="field">
+          <label>Auth Domain</label>
+          <input id="cfg-authDomain" type="text" value="bid-wars-3b567.firebaseapp.com" />
+        </div>
+        <div class="field">
+          <label>App ID</label>
+          <input id="cfg-appId" type="text" value="1:672783275021:web:05954bebfcd022a89bf144" />
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-gold" onclick="connectFirebase()">
+          <span class="spinner"></span> Connect
+        </button>
+        <span id="connect-status" style="align-self:center;font-size:0.85rem;color:var(--muted)"></span>
+      </div>
+    </div>
+
+    <!-- Add Team Form -->
+    <div class="config-card">
+      <div class="section-label">➕ Add New Team</div>
+
+      <!-- Room selector -->
+      <div class="room-row">
+        <div class="field">
+          <label>Room ID</label>
+          <input id="room-id" type="text" value="room1" placeholder="room1" />
+        </div>
+        <div class="field">
+          <label>Default Purse (₹ Crore)</label>
+          <input id="room-purse" type="number" value="70" min="10" step="5" />
+        </div>
+        <button class="btn btn-outline" onclick="loadTeams()" id="room-load-btn" disabled style="height:44px;align-self:flex-end;">Load Teams</button>
+      </div>
+
+      <div class="form-grid cols-3">
+        <div class="field" style="grid-column:span 2;">
+          <label>Team Name *</label>
+          <input id="t-name" type="text" placeholder="e.g. Thunder Kings" />
+        </div>
+        <div class="field">
+          <label>Short Name (4–5 letters)</label>
+          <input id="t-short" type="text" maxlength="5" placeholder="THKNG" />
+        </div>
+        <div class="field">
+          <label>Primary Color</label>
+          <input id="t-primary" type="color" value="#004BA0" />
+        </div>
+        <div class="field">
+          <label>Accent Color</label>
+          <input id="t-accent" type="color" value="#D4AF37" />
+        </div>
+        <div class="field">
+          <label>Password (team login)</label>
+          <input id="t-password" type="text" placeholder="team123" />
+        </div>
+      </div>
+      <p class="purse-note">ℹ️ New teams will get the purse amount set in the Room Purse field above.</p>
+      <div id="status-msg"></div>
+      <div class="action-row">
+        <button class="btn btn-gold" id="add-btn" onclick="addTeam()" disabled>
+          <span class="spinner"></span> Add Team
+        </button>
+        <button class="btn btn-outline" onclick="clearTeamForm()">Clear</button>
+      </div>
+    </div>
+
+    <!-- Teams List -->
+    <div>
+      <div class="section-label">
+        🏆 Teams in Room <span id="room-label" style="color:var(--text);font-size:0.85rem;margin-left:0.3rem;"></span>
+        <span id="team-count" style="color:var(--muted);font-size:0.75rem;"></span>
+      </div>
+      <div class="action-row" style="margin-top:0;">
+        <button class="btn btn-outline" onclick="loadTeams()" id="refresh-btn" disabled>↻ Refresh</button>
+        <button class="btn btn-danger" onclick="confirmClearAll()" id="clear-all-btn" disabled>🗑 Clear All Teams</button>
+      </div>
+      <div class="teams-grid" id="teams-grid">
+        <div class="empty-state">
+          <div class="empty-icon">🏆</div>
+          Connect to Firebase and load a room to see teams
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    let db = null;
+
+    const getRoomId  = () => document.getElementById('room-id').value.trim() || 'room1';
+    const teamsCol   = () => collection(db, 'rooms', getRoomId(), 'teams');
+    const configRef  = () => doc(db, 'rooms', getRoomId(), 'config', 'settings');
+
+    window.connectFirebase = async function () {
+      const btn = document.querySelector('.config-card .btn-gold');
+      const st  = document.getElementById('connect-status');
+      btn.classList.add('loading'); btn.disabled = true;
+      try {
+        const cfg = {
+          apiKey:     document.getElementById('cfg-apiKey').value.trim(),
+          projectId:  document.getElementById('cfg-projectId').value.trim(),
+          authDomain: document.getElementById('cfg-authDomain').value.trim(),
+          appId:      document.getElementById('cfg-appId').value.trim(),
+        };
+        const existing = getApps().find(a => a.options.projectId === cfg.projectId);
+        const app = existing || initializeApp(cfg, cfg.projectId + '_' + Date.now());
+        db = getFirestore(app);
+        st.textContent = '✅ Connected!';
+        st.style.color = 'var(--green)';
+        document.getElementById('add-btn').disabled = false;
+        document.getElementById('refresh-btn').disabled = false;
+        document.getElementById('clear-all-btn').disabled = false;
+        document.getElementById('room-load-btn').disabled = false;
+        await loadTeams();
+      } catch(e) {
+        st.textContent = '❌ ' + e.message;
+        st.style.color = 'var(--red)';
+      }
+      btn.classList.remove('loading'); btn.disabled = false;
+    };
+
+    window.loadTeams = async function () {
+      if (!db) return;
+      const btn = document.getElementById('refresh-btn');
+      btn.disabled = true;
+      document.getElementById('room-label').textContent = `(${getRoomId()})`;
+      try {
+        const snap = await getDocs(teamsCol());
+        const teams = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderTeams(teams);
+        document.getElementById('team-count').textContent = `— ${teams.length} team${teams.length !== 1 ? 's' : ''}`;
+      } catch(e) { alert('Error: ' + e.message); }
+      btn.disabled = false;
+    };
+
+    window.addTeam = async function () {
+      const name  = document.getElementById('t-name').value.trim();
+      const short = document.getElementById('t-short').value.trim().toUpperCase();
+      if (!name)  return showStatus('Team name is required.', 'error');
+      if (!db)    return showStatus('Connect to Firebase first.', 'error');
+
+      const btn = document.getElementById('add-btn');
+      btn.classList.add('loading'); btn.disabled = true;
+
+      try {
+        const purse   = parseFloat(document.getElementById('room-purse').value) || 70;
+        const roomId  = getRoomId();
+        const teamId  = 't_' + Date.now();
+        const teamRef = doc(db, 'rooms', roomId, 'teams', teamId);
+
+        // Ensure room parent doc exists
+        const roomDoc = doc(db, 'rooms', roomId);
+        const roomSnap = await getDoc(roomDoc);
+        if (!roomSnap.exists()) {
+          await setDoc(roomDoc, { id: roomId, createdAt: serverTimestamp() });
+        }
+
+        const payload = {
+          id:           teamId,
+          name,
+          shortName:    short || name.substring(0,5).toUpperCase(),
+          primaryColor: document.getElementById('t-primary').value,
+          accentColor:  document.getElementById('t-accent').value,
+          password:     document.getElementById('t-password').value.trim() || '',
+          defaultPurse: purse,
+          purseLeft:    purse,
+          players:      [],
+          captain:      null,
+          viceCaptain:  null,
+          penalties:    [],
+          createdAt:    serverTimestamp(),
+        };
+
+        await setDoc(teamRef, payload);
+        showStatus(`✅ "${name}" added to room "${roomId}"!`, 'success');
+        clearTeamForm();
+        await loadTeams();
+      } catch(e) {
+        showStatus('❌ ' + e.message, 'error');
+      }
+      btn.classList.remove('loading'); btn.disabled = false;
+    };
+
+    window.deleteTeam = async function (id, name) {
+      if (!confirm(`Delete team "${name}"?`)) return;
+      try {
+        await deleteDoc(doc(db, 'rooms', getRoomId(), 'teams', id));
+        await loadTeams();
+      } catch(e) { alert('Error: ' + e.message); }
+    };
+
+    window.confirmClearAll = async function () {
+      if (!confirm(`⚠️ Delete ALL teams in room "${getRoomId()}"? This cannot be undone!`)) return;
+      if (!confirm('Are you absolutely sure?')) return;
+      try {
+        const snap = await getDocs(teamsCol());
+        await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+        await loadTeams();
+        showStatus('All teams deleted.', 'success');
+      } catch(e) { alert('Error: ' + e.message); }
+    };
+
+    window.clearTeamForm = function () {
+      document.getElementById('t-name').value = '';
+      document.getElementById('t-short').value = '';
+      document.getElementById('t-primary').value = '#004BA0';
+      document.getElementById('t-accent').value = '#D4AF37';
+      document.getElementById('t-password').value = '';
+      document.getElementById('status-msg').style.display = 'none';
+    };
+
+    function renderTeams(teams) {
+      const grid = document.getElementById('teams-grid');
+      if (teams.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><div class="empty-icon">🏆</div>No teams in this room yet.</div>';
+        return;
+      }
+      grid.innerHTML = teams.map(t => `
+        <div class="team-card">
+          <button class="team-card-del" onclick="deleteTeam('${t.id}', '${(t.name||'').replace(/'/g,"\\'")}')">✕</button>
+          <div class="team-swatch" style="background:linear-gradient(90deg,${t.primaryColor||'#444'},${t.accentColor||'#888'})"></div>
+          <div class="team-card-name">${t.name}</div>
+          <div class="team-card-short">${t.shortName || ''}</div>
+          <div class="team-card-meta">
+            Purse: ₹${t.defaultPurse || 70}Cr
+            ${t.password ? ' &nbsp;·&nbsp; 🔑 ' + t.password : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showStatus(msg, type) {
+      const el = document.getElementById('status-msg');
+      el.textContent = msg;
+      el.className = type;
+    }
+  </script>
+</body>
+</html>

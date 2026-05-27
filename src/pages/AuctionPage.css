@@ -1,0 +1,628 @@
+.auction-page {
+  position: relative;
+}
+
+.progress-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.progress-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--black-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px rgba(255,215,0,0.4);
+}
+
+.progress-label {
+  font-size: 0.72rem;
+  color: var(--white-dim);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.auction-layout {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ─── Player Spotlight ─────────────────────────────────────── */
+.player-spotlight {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.player-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,215,0,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.player-spotlight::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.sold-anim {
+  animation: soldFlash 1.2s ease;
+}
+
+.unsold-anim {
+  animation: unsoldFlash 0.8s ease;
+}
+
+@keyframes soldFlash {
+  0%, 100% { border-color: var(--black-border); }
+  30%, 60% { border-color: var(--green); box-shadow: 0 0 40px rgba(0,230,118,0.5); }
+}
+
+@keyframes unsoldFlash {
+  0%, 100% { border-color: var(--black-border); }
+  40% { border-color: var(--red); box-shadow: 0 0 30px rgba(255,48,48,0.4); }
+}
+
+.sold-overlay,
+.unsold-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  letter-spacing: 0.1em;
+  z-index: 10;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+.sold-overlay {
+  color: var(--green);
+  background: rgba(0,230,118,0.08);
+}
+
+.unsold-overlay {
+  color: var(--red);
+  background: rgba(255,48,48,0.08);
+}
+
+.player-number {
+  font-size: 0.72rem;
+  color: var(--white-dim);
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+}
+
+.player-img-wrap {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 1.5rem;
+}
+
+.player-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold-dark);
+  position: relative;
+  z-index: 1;
+}
+
+.player-glow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,215,0,0.2) 0%, transparent 70%);
+  animation: pulse-gold 2s ease infinite;
+}
+
+.player-info {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.player-name {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 0.7rem;
+  line-height: 1.1;
+}
+
+.player-tags {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.player-meta-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.meta-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.meta-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+
+.meta-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ─── Bid Panel ─────────────────────────────────────────────── */
+.bid-panel {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.bid-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--white-dim);
+  margin-bottom: 0.5rem;
+}
+
+.bid-amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.bid-currency {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--gold-dark);
+}
+
+.bid-number {
+  font-size: 4rem;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(255,215,0,0.6);
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.bid-unit {
+  font-size: 0.9rem;
+  color: var(--white-dim);
+  letter-spacing: 0.1em;
+  align-self: flex-end;
+  padding-bottom: 0.5rem;
+}
+
+.bid-controls {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.bid-btn {
+  padding: 0.7rem 1.8rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s;
+}
+
+.bid-minus {
+  background: rgba(255,48,48,0.12);
+  color: var(--red);
+  border: 1.5px solid rgba(255,48,48,0.35);
+}
+
+.bid-minus:hover:not(:disabled) {
+  background: rgba(255,48,48,0.22);
+  transform: scale(1.04);
+}
+
+.bid-plus {
+  background: rgba(0,230,118,0.12);
+  color: var(--green);
+  border: 1.5px solid rgba(0,230,118,0.35);
+}
+
+.bid-plus:hover:not(:disabled) {
+  background: rgba(0,230,118,0.22);
+  transform: scale(1.04);
+}
+
+.bid-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ─── Right Panel ───────────────────────────────────────────── */
+.auction-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel-section {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.panel-heading {
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+/* Team Grid */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.team-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.8rem 0.5rem;
+  background: var(--black-soft);
+  border: 1.5px solid var(--black-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.team-btn:hover:not(.team-disabled) {
+  border-color: var(--gold-dark);
+  background: rgba(255,215,0,0.05);
+}
+
+.team-btn.selected {
+  border-color: var(--gold);
+  background: rgba(255,215,0,0.1);
+  box-shadow: var(--shadow-gold-sm);
+}
+
+.team-btn.team-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+.team-short {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+}
+
+.team-purse {
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.team-badge-full {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 0.55rem;
+  background: var(--red);
+  color: #fff;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* ─── IPL Action Buttons ────────────────────────────────────── */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ipl-sold-btn,
+.ipl-unsold-btn {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ipl-sold-btn {
+  background: linear-gradient(135deg, rgba(0,230,118,0.2), rgba(0,200,100,0.1));
+  color: var(--green);
+  border: 2px solid rgba(0,230,118,0.5);
+}
+
+.ipl-sold-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(0,230,118,0.35), rgba(0,200,100,0.2));
+  box-shadow: 0 0 20px rgba(0,230,118,0.3);
+  transform: translateY(-2px);
+}
+
+.ipl-unsold-btn {
+  background: linear-gradient(135deg, rgba(255,48,48,0.15), rgba(200,30,30,0.08));
+  color: var(--red);
+  border: 2px solid rgba(255,48,48,0.4);
+}
+
+.ipl-unsold-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(255,48,48,0.28), rgba(200,30,30,0.15));
+  box-shadow: 0 0 20px rgba(255,48,48,0.25);
+  transform: translateY(-2px);
+}
+
+.ipl-sold-btn:disabled,
+.ipl-unsold-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+.sold-team-badge {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ─── Queue ─────────────────────────────────────────────────── */
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  border: 1px solid var(--black-border);
+}
+
+.queue-num {
+  font-size: 0.65rem;
+  color: var(--white-dim);
+  width: 20px;
+  text-align: center;
+}
+
+.queue-name {
+  flex: 1;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ─── Done State ────────────────────────────────────────────── */
+.auction-done {
+  text-align: center;
+  padding: 4rem 2rem;
+  max-width: 500px;
+  margin: 4rem auto;
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius);
+}
+
+
+@media (max-width: 1000px) {
+  .auction-layout {
+    grid-template-columns: 1fr;
+  }
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ─── Auction Complete Screen ───────────────────────────────── */
+.auction-done-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.start-unsold-btn {
+  margin-top: 0.5rem;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #ff7043, #e64a19);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(255, 112, 67, 0.4);
+}
+
+.start-unsold-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(255, 112, 67, 0.55);
+}
+
+/* ─── Unsold Phase Banner ────────────────────────────────────── */
+.unsold-phase-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(255,112,67,0.15), rgba(255,112,67,0.05));
+  border: 1px solid rgba(255, 112, 67, 0.3);
+  border-radius: 10px;
+  padding: 10px 20px;
+  margin: 0 auto 1rem;
+  max-width: 900px;
+}
+
+.unsold-phase-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ff7043;
+  text-transform: uppercase;
+}
+
+.unsold-phase-count {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+}
+
+/* ─── Unsold badge chip on player card ──────────────────────── */
+.unsold-badge-chip {
+  display: inline-block;
+  padding: 3px 12px;
+  background: rgba(255, 112, 67, 0.18);
+  border: 1px solid rgba(255, 112, 67, 0.4);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ff7043;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+/* Progress bar variant for unsold phase */
+.progress-bar-fill.unsold-fill {
+  background: linear-gradient(90deg, #ff7043, #e64a19);
+}
+
+/* ─── Custom base price input ────────────────────────────────── */
+.custom-base-panel {
+  margin: 0.6rem 0 0;
+  padding: 10px 14px;
+  background: rgba(255,112,67,0.06);
+  border: 1px solid rgba(255,112,67,0.2);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.custom-base-label {
+  font-size: 0.68rem;
+  color: #ff7043;
+  letter-spacing: 0.08em;
+}
+
+.custom-base-row {
+  display: flex;
+  gap: 8px;
+}
+
+.custom-base-input {
+  flex: 1;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.88rem;
+  outline: none;
+  min-width: 0;
+}
+
+.custom-base-input::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+
+.custom-base-input:focus {
+  border-color: #ff7043;
+}
+
+.custom-base-btn {
+  padding: 6px 14px;
+  background: rgba(255, 112, 67, 0.2);
+  border: 1px solid rgba(255, 112, 67, 0.5);
+  border-radius: 8px;
+  color: #ff7043;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s;
+  white-space: nowrap;
+}
+
+.custom-base-btn:hover {
+  background: rgba(255, 112, 67, 0.35);
+}
+
+/* ─── Team bidding highlight ─────────────────────────────────── */
+.team-btn.team-bidding {
+  border-color: #FFD700;
+  background: rgba(255, 215, 0, 0.12);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+  animation: bidPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes bidPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,215,0,0.25); }
+  50%       { box-shadow: 0 0 20px rgba(255,215,0,0.55); }
+}

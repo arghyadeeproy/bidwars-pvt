@@ -1,0 +1,80 @@
+.ap-page { display:flex; min-height:100vh; background:#070710; color:#fff; font-family:'Inter',sans-serif; }
+
+/* Sidebar */
+.ap-sidebar { width:200px; min-height:100vh; background:rgba(10,10,20,0.98); border-right:1px solid rgba(255,215,0,0.1); display:flex; flex-direction:column; padding:1.5rem 0; position:sticky; top:0; }
+.ap-sidebar-logo { display:flex; flex-direction:column; align-items:center; gap:0.2rem; padding:0 1rem 1.5rem; border-bottom:1px solid rgba(255,255,255,0.06); font-weight:900; font-size:1.1rem; letter-spacing:0.1em; color:#FFD700; }
+.ap-admin-badge { font-size:0.6rem; background:rgba(255,215,0,0.15); color:#FFD700; padding:0.15rem 0.5rem; border-radius:20px; letter-spacing:0.1em; }
+.ap-nav { display:flex; flex-direction:column; padding:1rem 0; flex:1; }
+.ap-nav-item { display:flex; align-items:center; gap:0.6rem; padding:0.7rem 1.2rem; background:transparent; border:none; color:rgba(255,255,255,0.5); cursor:pointer; font-size:0.85rem; text-align:left; transition:all 0.2s; }
+.ap-nav-item:hover { background:rgba(255,215,0,0.07); color:#fff; }
+.ap-nav-item.active { background:rgba(255,215,0,0.12); color:#FFD700; border-right:3px solid #FFD700; font-weight:600; }
+.ap-active-room { margin:0.5rem 1rem; padding:0.5rem; background:rgba(255,215,0,0.08); border-radius:8px; font-size:0.75rem; color:#FFD700; display:flex; flex-direction:column; gap:0.2rem; }
+.ap-signout { margin:1rem; padding:0.6rem; background:rgba(255,77,77,0.1); border:1px solid rgba(255,77,77,0.2); border-radius:8px; color:#ff6b6b; cursor:pointer; font-size:0.82rem; transition:all 0.2s; }
+.ap-signout:hover { background:rgba(255,77,77,0.2); }
+
+/* Main */
+.ap-main { flex:1; overflow-y:auto; }
+.ap-tab-content { padding:2rem; max-width:1000px; }
+.ap-section-title { font-size:1.4rem; font-weight:800; color:#FFD700; margin:0 0 1.5rem; letter-spacing:0.05em; }
+
+/* Card */
+.ap-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1.5rem; margin-bottom:1.5rem; }
+.ap-card-title { font-size:0.9rem; font-weight:700; color:rgba(255,255,255,0.7); margin:0 0 1.2rem; letter-spacing:0.05em; text-transform:uppercase; }
+
+/* Grids */
+.ap-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.2rem; }
+.ap-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.2rem; }
+@media(max-width:700px){ .ap-grid-2,.ap-grid-3{ grid-template-columns:1fr; } }
+
+/* Form */
+.ap-field { display:flex; flex-direction:column; gap:0.35rem; }
+.ap-label { font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.45); letter-spacing:0.08em; text-transform:uppercase; }
+.ap-input { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:0.6rem 0.9rem; color:#fff; font-size:0.88rem; outline:none; transition:border-color 0.2s; width:100%; box-sizing:border-box; }
+.ap-input:focus { border-color:#FFD700; }
+.ap-input::placeholder { color:rgba(255,255,255,0.2); }
+.ap-select { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:0.6rem 0.9rem; color:#fff; font-size:0.88rem; outline:none; width:100%; cursor:pointer; }
+.ap-select option { background:#1a1a2e; }
+
+/* Buttons */
+.ap-btn { border:none; border-radius:8px; padding:0.6rem 1.2rem; font-size:0.85rem; font-weight:700; cursor:pointer; transition:all 0.2s; }
+.ap-btn-primary { background:linear-gradient(135deg,#b8860b,#FFD700); color:#000; }
+.ap-btn-primary:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(255,215,0,0.3); }
+.ap-btn-secondary { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.15); }
+.ap-btn-secondary:hover { background:rgba(255,255,255,0.14); }
+.ap-btn-danger { background:rgba(255,77,77,0.15); color:#ff6b6b; border:1px solid rgba(255,77,77,0.3); }
+.ap-btn-danger:hover { background:rgba(255,77,77,0.28); }
+.ap-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+/* Misc */
+.ap-msg { color:#4caf50; font-size:0.82rem; margin:0.75rem 0; }
+.ap-empty { color:rgba(255,255,255,0.3); font-size:0.85rem; text-align:center; padding:2rem; }
+.ap-search-row { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+.ap-count { color:rgba(255,255,255,0.4); font-size:0.82rem; }
+
+/* Rooms list */
+.ap-rooms-list { display:flex; flex-direction:column; gap:0.75rem; }
+.ap-room-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:1rem 1.2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; transition:border-color 0.2s; }
+.ap-room-card.selected { border-color:#FFD700; }
+.ap-room-name { font-weight:700; font-size:0.95rem; margin-bottom:0.2rem; }
+.ap-room-meta { color:rgba(255,255,255,0.4); font-size:0.75rem; }
+.ap-room-actions { display:flex; gap:0.5rem; flex-shrink:0; }
+
+/* Table */
+.ap-table-wrap { overflow-x:auto; border-radius:10px; border:1px solid rgba(255,255,255,0.07); }
+.ap-table { width:100%; border-collapse:collapse; font-size:0.83rem; }
+.ap-table th { padding:0.7rem 0.9rem; text-align:left; color:rgba(255,255,255,0.45); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; border-bottom:1px solid rgba(255,255,255,0.07); }
+.ap-table td { padding:0.65rem 0.9rem; border-bottom:1px solid rgba(255,255,255,0.04); }
+.ap-table tr:hover td { background:rgba(255,255,255,0.03); }
+.ap-type-badge { background:rgba(255,215,0,0.1); color:#FFD700; padding:0.2rem 0.5rem; border-radius:20px; font-size:0.7rem; font-weight:600; }
+
+/* Status bar */
+.ap-status-bar { display:flex; gap:1.5rem; flex-wrap:wrap; align-items:center; background:rgba(255,255,255,0.03); border-radius:10px; padding:1rem 1.2rem; margin-bottom:1.5rem; font-size:0.85rem; color:rgba(255,255,255,0.6); }
+.ap-controls-grid { display:flex; gap:0.75rem; flex-wrap:wrap; }
+
+/* Results */
+.ap-results-list { display:flex; flex-direction:column; gap:0.75rem; }
+.ap-result-row { display:flex; align-items:center; gap:1rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:10px; padding:1rem 1.2rem; }
+.ap-rank { font-size:1.4rem; font-weight:900; min-width:40px; }
+.ap-result-name { font-weight:700; font-size:0.95rem; }
+.ap-result-breakdown { color:rgba(255,255,255,0.4); font-size:0.75rem; margin-top:0.2rem; }
+.ap-result-total { font-size:1.5rem; font-weight:900; color:#FFD700; font-family:monospace; }

@@ -1,0 +1,276 @@
+.results-page { position: relative; }
+
+.results-locked {
+  text-align: center;
+  padding: 5rem;
+}
+
+
+/* ─── Header ─────────────────────────────────────────────────── */
+.results-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.winner-announcement {
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  color: var(--white-dim);
+}
+
+/* ─── Leaderboard ───────────────────────────────────────────── */
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.lb-row {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  transition: all 0.2s;
+}
+
+.lb-first {
+  border-color: var(--gold);
+  background: rgba(255,215,0,0.06);
+  box-shadow: 0 0 20px rgba(255,215,0,0.15);
+}
+
+.lb-second {
+  border-color: #C0C0C0;
+  background: rgba(192,192,192,0.04);
+}
+
+.lb-third {
+  border-color: #CD7F32;
+  background: rgba(205,127,50,0.04);
+}
+
+.lb-rank {
+  font-size: 1.5rem;
+  width: 36px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+
+.lb-info { flex-shrink: 0; min-width: 80px; }
+
+.lb-team-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  line-height: 1;
+}
+
+.lb-team-full {
+  font-size: 0.68rem;
+  color: var(--white-dim);
+  letter-spacing: 0.05em;
+}
+
+/* Score breakdown */
+.lb-score-breakdown {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.score-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3rem 0.6rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  border: 1px solid var(--black-border);
+}
+
+.score-pill.captain { border-color: rgba(255,215,0,0.25); }
+.score-pill.vc { border-color: rgba(100,181,246,0.25); }
+.score-pill.bonus { border-color: rgba(206,147,216,0.25); }
+
+.sp-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+
+.sp-val {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--white);
+}
+
+.sp-val.gold { color: var(--gold); }
+
+.plus-sign, .equals-sign {
+  color: var(--white-dim);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.equals-sign { color: var(--white); }
+
+.total-score {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 15px rgba(255,215,0,0.4);
+  margin-left: 0.3rem;
+}
+
+/* Leadership chips */
+.lb-leadership {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.leader-chip {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.captain-chip {
+  background: rgba(255,215,0,0.12);
+  color: var(--gold);
+  border: 1px solid rgba(255,215,0,0.3);
+}
+
+.vc-chip {
+  background: rgba(100,181,246,0.12);
+  color: #64B5F6;
+  border: 1px solid rgba(100,181,246,0.3);
+}
+
+/* ─── Bonus Section ─────────────────────────────────────────── */
+.bonus-section {
+  margin-top: 1rem;
+}
+
+.bonus-header {
+  margin-bottom: 1.5rem;
+}
+
+.bonus-locked-panel {
+  background: var(--black-card);
+  border: 1px dashed rgba(255,215,0,0.3);
+  border-radius: var(--radius);
+  padding: 3rem;
+  text-align: center;
+}
+
+.reveal-btn {
+  padding: 1rem 3rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--black);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.15em;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  animation: pulse-gold 1.5s ease infinite;
+  transition: transform 0.2s;
+}
+
+.reveal-btn:hover {
+  transform: scale(1.04);
+}
+
+.bonus-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+}
+
+.bonus-card {
+  background: var(--black-card);
+  border: 1px solid rgba(206,147,216,0.25);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.bc-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.bc-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+.bc-meta { flex: 1; }
+
+.bc-criteria {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.bc-desc {
+  font-size: 0.75rem;
+  color: var(--white-dim);
+  line-height: 1.5;
+}
+
+.bc-points {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: #CE93D8;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bc-player {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+}
+
+.bc-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(206,147,216,0.4);
+  object-fit: cover;
+}
+
+.bc-player-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.bc-player-team {
+  font-size: 0.75rem;
+  color: var(--white-dim);
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 800px) {
+  .lb-score-breakdown { gap: 0.3rem; }
+  .lb-row { padding: 0.75rem 1rem; }
+}

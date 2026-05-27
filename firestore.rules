@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Since the admin uses local session authentication (no Firebase Auth) 
+    // to simplify setup for the SREY 2026 event, we allow read/write 
+    // to all documents. In a production environment with sensitive data, 
+    // Firebase Auth should be used for the admin as well.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

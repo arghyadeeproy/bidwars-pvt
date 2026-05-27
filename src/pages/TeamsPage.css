@@ -1,0 +1,344 @@
+.teams-page { position: relative; }
+
+.teams-header {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ─── Team Card ─────────────────────────────────────────────── */
+.team-card {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.team-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,215,0,0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.team-card:hover {
+  border-color: rgba(255,215,0,0.3);
+}
+
+.tc-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+
+.tc-header-info { flex: 1; }
+
+.tc-name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.tc-full-name {
+  font-size: 0.75rem;
+  color: var(--white-dim);
+  letter-spacing: 0.05em;
+}
+
+.tc-badge-wrap {}
+
+.tc-status {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.tc-status.full {
+  background: rgba(0,230,118,0.12);
+  color: var(--green);
+  border: 1px solid rgba(0,230,118,0.3);
+}
+
+.tc-status.need {
+  background: rgba(255,48,48,0.12);
+  color: var(--red);
+  border: 1px solid rgba(255,48,48,0.3);
+}
+
+.tc-status.ok {
+  background: rgba(255,215,0,0.08);
+  color: var(--gold);
+  border: 1px solid rgba(255,215,0,0.25);
+}
+
+/* ─── Purse ─────────────────────────────────────────────────── */
+.purse-section {
+  margin-bottom: 1rem;
+}
+
+.purse-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.purse-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--white-dim);
+}
+
+.purse-value {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+.purse-track {
+  width: 100%;
+  height: 5px;
+  background: var(--black-border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+}
+
+.purse-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.purse-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--white-dim);
+  letter-spacing: 0.05em;
+}
+
+/* ─── Squad ─────────────────────────────────────────────────── */
+.squad-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.empty-squad {
+  color: var(--white-dim);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1.5rem;
+  border: 1px dashed var(--black-border);
+  border-radius: var(--radius-sm);
+}
+
+.squad-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--black-border);
+  border-radius: 8px;
+  transition: border-color 0.15s;
+}
+
+.squad-row:hover {
+  border-color: rgba(255,215,0,0.2);
+}
+
+.squad-row.is-captain {
+  border-color: rgba(255,215,0,0.5);
+  background: rgba(255,215,0,0.05);
+}
+
+.squad-row.is-vc {
+  border-color: rgba(100,181,246,0.4);
+  background: rgba(100,181,246,0.04);
+}
+
+.squad-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--black-border);
+  flex-shrink: 0;
+}
+
+.squad-player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.squad-player-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.captain-crown {
+  font-size: 0.7rem;
+  color: var(--gold);
+  background: rgba(255,215,0,0.12);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.vc-crown {
+  font-size: 0.7rem;
+  color: #64B5F6;
+  background: rgba(100,181,246,0.12);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.squad-player-sub {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.2rem;
+}
+
+.squad-price {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.squad-actions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.role-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--black-border);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  opacity: 0.7;
+}
+
+.role-btn:hover {
+  opacity: 1;
+  background: rgba(255,215,0,0.1);
+  border-color: var(--gold-dark);
+}
+
+.role-btn.active-captain {
+  opacity: 1;
+  background: rgba(255,215,0,0.2);
+  border-color: var(--gold);
+  box-shadow: 0 0 8px rgba(255,215,0,0.3);
+}
+
+.role-btn.active-vc {
+  opacity: 1;
+  background: rgba(100,181,246,0.2);
+  border-color: #64B5F6;
+}
+
+@media (max-width: 860px) {
+  .teams-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Right-click context menu ─────────────────────────────── */
+.player-context-menu {
+  position: fixed;
+  z-index: 9999;
+  background: #1a1a2e;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 190px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05);
+  animation: ctxFadeIn 0.12s ease;
+}
+
+@keyframes ctxFadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.context-menu-header {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  padding: 4px 10px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.context-menu-item.release {
+  color: #ff7043;
+}
+
+.context-menu-item.release:hover {
+  background: rgba(255, 112, 67, 0.12);
+}
+
+.context-menu-item.cancel {
+  color: var(--white-dim);
+}
+
+.context-menu-item.cancel:hover {
+  background: rgba(255,255,255,0.05);
+}

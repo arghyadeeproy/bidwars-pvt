@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bid Wars — Player Entry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #FFD700;
+      --gold-dark: #B8860B;
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --card: #181824;
+      --border: #2a2a3a;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --radius: 10px;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    /* Glow orbs */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,215,0,0.07) 0%, transparent 70%);
+      top: -150px; left: -150px;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .page-badge {
+      display: inline-block;
+      border: 1px solid var(--gold-dark);
+      color: var(--gold);
+      padding: 0.25rem 0.9rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      border-radius: 4px;
+      margin-bottom: 0.8rem;
+      background: rgba(255,215,0,0.05);
+      text-transform: uppercase;
+    }
+    .page-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+    .page-title span { color: var(--gold); }
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Firebase Config */
+    .config-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-grid.full { grid-template-columns: 1fr; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    label {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    input, select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      -webkit-appearance: none;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(255,215,0,0.1);
+    }
+    select option { background: #1a1a28; }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #000;
+      box-shadow: 0 0 18px rgba(255,215,0,0.3);
+    }
+    .btn-gold:hover:not(:disabled) {
+      box-shadow: 0 0 32px rgba(255,215,0,0.55);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--gold-dark); background: rgba(255,215,0,0.05); }
+    .btn-danger {
+      background: rgba(239,68,68,0.15);
+      border: 1px solid rgba(239,68,68,0.4);
+      color: var(--red);
+    }
+    .btn-danger:hover { background: rgba(239,68,68,0.25); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .action-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    /* Status */
+    #status-msg {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    #status-msg.success { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: var(--green); display: block; }
+    #status-msg.error   { background: rgba(239,68,68,0.12);  border: 1px solid rgba(239,68,68,0.35);  color: var(--red);   display: block; }
+
+    /* Player List */
+    .players-section {
+      margin-top: 2rem;
+    }
+    .player-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-left: 0.5rem;
+    }
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .player-list::-webkit-scrollbar { width: 4px; }
+    .player-list::-webkit-scrollbar-track { background: transparent; }
+    .player-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      animation: fadeSlide 0.25s ease;
+    }
+    @keyframes fadeSlide { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+
+    .player-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      color: #000;
+      flex-shrink: 0;
+    }
+    .player-info { flex: 1; min-width: 0; }
+    .player-name { font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+    .type-badge {
+      font-size: 0.68rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .overseas-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      title: 'Overseas';
+    }
+    .del-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 1rem;
+      padding: 0.3rem;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+    .del-btn:hover { color: var(--red); background: rgba(239,68,68,0.1); }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .empty-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+    .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+    /* Loader */
+    .spinner {
+      display: none;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-gold .spinner { border-color: rgba(0,0,0,0.3); border-top-color: #000; }
+    .loading .spinner { display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="page-header">
+      <div class="page-badge">Bid Wars · Data Entry</div>
+      <h1 class="page-title">PLAYER <span>REGISTRY</span></h1>
+      <p class="page-subtitle">Add players to the master auction pool</p>
+    </div>
+
+    <!-- Firebase Config -->
+    <div class="config-card">
+      <div class="section-label">🔑 Firebase Config</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>API Key</label>
+          <input id="cfg-apiKey" type="text" placeholder="AIzaSy..." value="AIzaSyAUpGkfRzDKHLGBgWHcIUQrBBayFCvchDc" />
+        </div>
+        <div class="field">
+          <label>Project ID</label>
+          <input id="cfg-projectId" type="text" placeholder="my-project" value="bid-wars-3b567" />
+        </div>
+        <div class="field">
+          <label>Auth Domain</label>
+          <input id="cfg-authDomain" type="text" placeholder="project.firebaseapp.com" value="bid-wars-3b567.firebaseapp.com" />
+        </div>
+        <div class="field">
+          <label>App ID</label>
+          <input id="cfg-appId" type="text" placeholder="1:xxx:web:xxx" value="1:672783275021:web:05954bebfcd022a89bf144" />
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-gold" onclick="connectFirebase()">
+          <span class="spinner"></span> Connect
+        </button>
+        <span id="connect-status" style="align-self:center;font-size:0.85rem;color:var(--muted)"></span>
+      </div>
+    </div>
+
+    <!-- Add Player Form -->
+    <div class="config-card">
+      <div class="section-label">➕ Add New Player</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Full Name *</label>
+          <input id="p-name" type="text" placeholder="e.g. Virat Kohli" />
+        </div>
+        <div class="field">
+          <label>Player Type *</label>
+          <select id="p-type">
+            <option value="">— Select Type —</option>
+            <option>Batter</option>
+            <option>Wicket Keeper</option>
+            <option>Specialist Bowler</option>
+            <option>Spin Bowler</option>
+            <option>Fast Bowler</option>
+            <option>Medium Pacer</option>
+            <option>All Rounder</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Base Price (₹ Crore)</label>
+          <input id="p-basePrice" type="number" min="0.25" step="0.25" value="1.0" />
+        </div>
+        <div class="field">
+          <label>Nationality</label>
+          <input id="p-nationality" type="text" placeholder="India" value="India" />
+        </div>
+        <div class="field">
+          <label>IPL Performance Points</label>
+          <input id="p-ipp" type="number" min="0" max="100" value="75" />
+        </div>
+        <div class="field">
+          <label>Record Holder Bonus Points</label>
+          <input id="p-bonus" type="number" min="0" value="0" />
+        </div>
+        <div class="field">
+          <label title="Lower number = comes earlier in the auction queue">Auction Priority ⭐ <span style="font-size:0.7rem;color:var(--muted);text-transform:none;">(1 = first, 99 = default)</span></label>
+          <input id="p-priority" type="number" min="1" max="999" value="99" />
+        </div>
+      </div>
+      <div class="form-grid full" style="margin-top:1rem;">
+        <div class="field" style="flex-direction:row;align-items:center;gap:0.75rem;">
+          <input id="p-overseas" type="checkbox" style="width:18px;height:18px;flex-shrink:0;" />
+          <label for="p-overseas" style="text-transform:none;font-size:0.9rem;cursor:pointer;">Overseas Player 🌍</label>
+        </div>
+      </div>
+      <div id="status-msg"></div>
+      <div class="action-row">
+        <button class="btn btn-gold" id="add-btn" onclick="addPlayer()" disabled>
+          <span class="spinner"></span> Add Player
+        </button>
+        <button class="btn btn-outline" onclick="clearForm()">Clear</button>
+      </div>
+    </div>
+
+    <!-- Player List -->
+    <div class="players-section">
+      <div class="section-label">
+        📋 Current Players <span class="player-count" id="player-count"></span>
+      </div>
+      <div class="action-row" style="margin-top:0;">
+        <button class="btn btn-outline" onclick="loadPlayers()" id="refresh-btn" disabled>↻ Refresh</button>
+        <button class="btn btn-danger" onclick="confirmClearAll()" id="clear-all-btn" disabled>🗑 Clear All Players</button>
+      </div>
+      <div class="player-list" id="player-list">
+        <div class="empty-state">
+          <div class="empty-icon">🏏</div>
+          Connect to Firebase to load players
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (compat mode for simplicity) -->
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    let db = null;
+
+    window.connectFirebase = async function () {
+      const btn = document.querySelector('.config-card .btn-gold');
+      const st  = document.getElementById('connect-status');
+      btn.classList.add('loading'); btn.disabled = true;
+      try {
+        const cfg = {
+          apiKey:     document.getElementById('cfg-apiKey').value.trim(),
+          projectId:  document.getElementById('cfg-projectId').value.trim(),
+          authDomain: document.getElementById('cfg-authDomain').value.trim(),
+          appId:      document.getElementById('cfg-appId').value.trim(),
+        };
+        const existing = getApps().find(a => a.options.projectId === cfg.projectId);
+        const app = existing || initializeApp(cfg, cfg.projectId + '_' + Date.now());
+        db = getFirestore(app);
+        // Quick test — fetch count
+        const snap = await getDocs(collection(db, 'masterPlayers'));
+        st.textContent = `✅ Connected! ${snap.size} players in DB`;
+        st.style.color = 'var(--green)';
+        document.getElementById('add-btn').disabled = false;
+        document.getElementById('refresh-btn').disabled = false;
+        document.getElementById('clear-all-btn').disabled = false;
+        renderPlayers(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      } catch(e) {
+        st.textContent = '❌ ' + e.message;
+        st.style.color = 'var(--red)';
+      }
+      btn.classList.remove('loading'); btn.disabled = false;
+    };
+
+    window.addPlayer = async function () {
+      const name = document.getElementById('p-name').value.trim();
+      const type = document.getElementById('p-type').value;
+      if (!name) return showStatus('Player name is required.', 'error');
+      if (!type) return showStatus('Select a player type.', 'error');
+      if (!db)   return showStatus('Connect to Firebase first.', 'error');
+
+      const btn = document.getElementById('add-btn');
+      btn.classList.add('loading'); btn.disabled = true;
+
+      try {
+        const payload = {
+          name,
+          type,
+          basePrice:    parseFloat(document.getElementById('p-basePrice').value) || 1.0,
+          nationality:  document.getElementById('p-nationality').value.trim() || 'India',
+          isOverseas:   document.getElementById('p-overseas').checked,
+          iplPerformancePoints:    parseInt(document.getElementById('p-ipp').value) || 75,
+          recordHolderBonusPoints: parseInt(document.getElementById('p-bonus').value) || 0,
+          auctionPriority: parseInt(document.getElementById('p-priority').value) || 99,
+          imageUrl: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=FFD700&color=000&size=256&bold=true&font-size=0.4`,
+          createdAt: serverTimestamp(),
+        };
+        const ref = await addDoc(collection(db, 'masterPlayers'), payload);
+        showStatus(`✅ "${name}" added successfully!`, 'success');
+        clearForm();
+        await loadPlayers();
+      } catch(e) {
+        showStatus('❌ ' + e.message, 'error');
+      }
+      btn.classList.remove('loading'); btn.disabled = false;
+    };
+
+    window.loadPlayers = async function () {
+      if (!db) return;
+      const btn = document.getElementById('refresh-btn');
+      btn.disabled = true; btn.textContent = '⏳ Loading...';
+      try {
+        const snap = await getDocs(collection(db, 'masterPlayers'));
+        renderPlayers(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      } catch(e) { alert('Error: ' + e.message); }
+      btn.disabled = false; btn.textContent = '↻ Refresh';
+    };
+
+    window.deletePlayer = async function (id, name) {
+      if (!confirm(`Delete "${name}"?`)) return;
+      try {
+        await deleteDoc(doc(db, 'masterPlayers', id));
+        await loadPlayers();
+      } catch(e) { alert('Error: ' + e.message); }
+    };
+
+    window.confirmClearAll = async function () {
+      if (!confirm('⚠️ Delete ALL players from the database? This cannot be undone!')) return;
+      if (!confirm('Are you absolutely sure?')) return;
+      try {
+        const snap = await getDocs(collection(db, 'masterPlayers'));
+        await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+        await loadPlayers();
+        showStatus('All players deleted.', 'success');
+      } catch(e) { alert('Error: ' + e.message); }
+    };
+
+    window.clearForm = function () {
+      document.getElementById('p-name').value = '';
+      document.getElementById('p-type').value = '';
+      document.getElementById('p-basePrice').value = '1.0';
+      document.getElementById('p-nationality').value = 'India';
+      document.getElementById('p-ipp').value = '75';
+      document.getElementById('p-bonus').value = '0';
+      document.getElementById('p-priority').value = '99';
+      document.getElementById('p-overseas').checked = false;
+      document.getElementById('status-msg').style.display = 'none';
+    };
+
+    function renderPlayers(players) {
+      const list = document.getElementById('player-list');
+      document.getElementById('player-count').textContent = `(${players.length})`;
+      if (players.length === 0) {
+        list.innerHTML = '<div class="empty-state"><div class="empty-icon">🏏</div>No players yet. Add your first player above.</div>';
+        return;
+      }
+      // Sort players by auctionPriority for display
+      const sorted = [...players].sort((a, b) => (a.auctionPriority ?? 99) - (b.auctionPriority ?? 99));
+      list.innerHTML = sorted.map(p => `
+        <div class="player-row">
+          <div class="player-avatar">${(p.name || '?').charAt(0).toUpperCase()}</div>
+          <div class="player-info">
+            <div class="player-name">${p.name}</div>
+            <div class="player-meta">₹${p.basePrice || 0}Cr &nbsp;·&nbsp; ${p.nationality || 'India'} &nbsp;·&nbsp; IPP: ${p.iplPerformancePoints || 0}</div>
+          </div>
+          ${p.isOverseas ? '<div class="overseas-dot" title="Overseas"></div>' : ''}
+          <span class="type-badge">${p.type}</span>
+          <span style="font-size:0.72rem;padding:0.2rem 0.5rem;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.3);border-radius:12px;color:#FFD700;white-space:nowrap;" title="Auction Priority">⭐ ${p.auctionPriority ?? 99}</span>
+          <button class="del-btn" onclick="deletePlayer('${p.id}', '${(p.name || '').replace(/'/g,"\\'")}')">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function showStatus(msg, type) {
+      const el = document.getElementById('status-msg');
+      el.textContent = msg;
+      el.className = type;
+    }
+  </script>
+</body>
+</html>
